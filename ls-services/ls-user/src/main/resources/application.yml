@@ -5,6 +5,14 @@ spring:
     active: dev
 server:
   port: 8081
+springdoc:
+  api-docs:
+    path: /swagger/ls-user/openapi
+  swagger-ui:
+    path: /swagger/ls-user
+    disable-swagger-default-url: true
+    operations-sorter: alpha
+    tags-sorter: alpha
 logging:
   level:
     com.learnsphere: INFO
