@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: ls-user-service
+  profiles:
+    active: dev
+server:
+  port: 8081
+logging:
+  level:
+    com.learnsphere: INFO
+    org.springframework: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %logger{36} - %msg%n"
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    preferIpAddress: true

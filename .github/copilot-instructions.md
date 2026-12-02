@@ -418,7 +418,7 @@ Do not blindly add retries.
 
 Retries must consider whether the operation is safe to repeat.
 
-A failure in a non-critical downstream service should not unnecessarily break the main user journey.
+A failure in a non-critical downstream service should not unnecessarily break the main users journey.
 
 ---
 
@@ -517,7 +517,7 @@ Prefer conventional commit messages:
 feat(course): add course publishing
 fix(streak): handle duplicate completion events
 test(learning): add progress calculation tests
-refactor(user): simplify authentication flow
+refactor(users): simplify authentication flow
 ```
 
 Do not mix unrelated changes.

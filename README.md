@@ -38,4 +38,4 @@ Throughout its development, the project applies practices such as:
 The project is developed incrementally through multiple iterations, allowing the architecture to evolve while maintaining production-quality engineering practices.
 ### High Level Architecture for iteration 0
 
-<img width="1006" height="828" alt="Untitled-2026-06-24-1407" src="https://github.com/user-attachments/assets/0f5594f4-297b-4aa7-a052-45944c0974f5" />
+<img width="1006" height="828" alt="Untitled-2026-06-24-1407" src="https://github.com/users-attachments/assets/0f5594f4-297b-4aa7-a052-45944c0974f5" />

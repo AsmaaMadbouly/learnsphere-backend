@@ -83,7 +83,7 @@ Responsible for:
 * User profile
 * Authorization
 
-Owns user data.
+Owns users data.
 
 ## Course Service
 
@@ -167,7 +167,7 @@ Examples:
 ```text
 Get course
 Get lesson
-Get user profile
+Get users profile
 Search
 ```
 
@@ -334,7 +334,7 @@ learnsphere/
 ├── gateway/
 ├── service-discovery/
 ├── services/
-│   ├── user-service/
+│   ├── users-service/
 │   ├── course-service/
 │   ├── content-service/
 │   ├── learning-tracker-service/
@@ -473,7 +473,7 @@ Consider:
 
 Example requirement:
 
-> A Streak Service failure must not prevent a user from completing a lesson.
+> A Streak Service failure must not prevent a users from completing a lesson.
 
 ---
 
