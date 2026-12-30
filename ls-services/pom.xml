@@ -36,11 +36,6 @@
     </build>
 
     <modules>
-        <module>ls-content</module>
-        <module>ls-course</module>
-        <module>ls-learning-tracker</module>
-        <module>ls-search</module>
-        <module>ls-streak</module>
         <module>ls-user</module>
     </modules>
 

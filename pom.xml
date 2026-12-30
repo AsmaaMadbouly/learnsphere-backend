@@ -99,7 +99,6 @@
 
     <!-- Modules -->
     <modules>
-        <module>ls-gateway</module>
         <module>ls-service-discovery</module>
         <module>ls-services</module>
     </modules>
