@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: ls-user-service
+  profiles:
+    active: dev
+server:
+  port: 8081
+springdoc:
+  api-docs:
+    path: /swagger/ls-user/openapi
+  swagger-ui:
+    path: /swagger/ls-user
+    disable-swagger-default-url: true
+    operations-sorter: alpha
+    tags-sorter: alpha
+logging:
+  level:
+    com.learnsphere: INFO
+    org.springframework: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %logger{36} - %msg%n"
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    preferIpAddress: true
