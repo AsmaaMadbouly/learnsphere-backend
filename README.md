@@ -4,14 +4,21 @@
 
 Backend for LearnSphere, a text-based learning platform where people take courses made of modules and lessons and track their progress. It is a personal project, built as Spring Boot microservices in one repository, to practise the design decisions behind a production backend.
 
+## Target architecture
+
+This is the design the project is growing into. The next section shows which parts exist today.
+
+<img width="1006" alt="Target architecture: a client calls the API gateway, which routes to the user, course, content and search services. User, course and content each have their own database. The content service publishes events to a message queue, which feeds search, the learning tracker and streaks." src="https://github.com/user-attachments/assets/0f5594f4-297b-4aa7-a052-45944c0974f5" />
+
 ## What works today
 
 | Component | Port | State |
 | --- | --- | --- |
 | `ls-service-discovery`: Eureka registry | 8761 | Working |
 | `ls-user`: create, read, update, delete and page through users, stored in PostgreSQL | 8081 | Working, no authentication yet |
-| Gateway, Course and Content services | | Next |
-| Search, Learning Tracker and Streak services | | Planned |
+| Gateway | | Next |
+| Course, Content and Learning Tracker services | | Planned for version 1 |
+| Search and Streak services | | Later. Version 1 searches inside the Course service. |
 
 There are no automated tests yet. They are on the roadmap below.
 
@@ -52,12 +59,6 @@ You need Java 17 or later, Maven and Docker. Run these from the repository root 
 
 You can also try every endpoint in [Swagger UI](http://localhost:8081/swagger/ls-user) and see the registered service in the [Eureka dashboard](http://localhost:8761).
 
-## Target architecture
-
-This is the design the project is growing into. The table above shows which parts exist.
-
-<img width="1006" alt="Target architecture: a client calls the API gateway, which routes to the user, course, content and search services. User, course and content each have their own database. The content service publishes events to a message queue, which feeds search, the learning tracker and streaks." src="https://github.com/user-attachments/assets/0f5594f4-297b-4aa7-a052-45944c0974f5" />
-
 ## Design decisions
 
 | Decision | Why | Trade-off |
@@ -70,15 +71,21 @@ The longer-term plan is in [blueprint.md](blueprint.md).
 
 ## Roadmap
 
-1. Gateway, plus courses with modules and lessons
-2. Login and roles
-3. Lesson completion, course progress and search
-4. Automated tests and a CI build
-5. Docker setup and a first deployment
-6. Later: events between services, streaks and observability
+Version 1:
+
+1. Accounts: gateway, registration, login, CI build, Docker Compose and a first deployment
+2. Publishing: courses with modules and lessons, approved by an admin
+3. Learning: start a course, complete lessons and see progress
+4. Search for courses and lessons, and course deletion
+
+Automated tests are added with each feature.
+
+Later: events between services, streaks, a separate search service and observability.
 
 ## Tech stack
 
 **In use:** Java 17, Spring Boot 4.1, Spring Cloud Netflix Eureka, Spring Data JPA, PostgreSQL, springdoc OpenAPI, Lombok, Maven
 
-**Planned:** Spring Cloud Gateway, Spring Security, Testcontainers, Docker, GitHub Actions, Kafka, Elasticsearch
+**Planned for version 1:** Spring Cloud Gateway, Spring Security, Docker Compose, GitHub Actions
+
+**Later:** Kafka, Elasticsearch
